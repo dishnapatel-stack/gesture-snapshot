@@ -216,6 +216,12 @@ def main():
 
     overlay.show()
     controls.show()
+    # Move the camera window to the top-right corner
+    margin = 10
+    area = app.primaryScreen().availableGeometry()
+    frame = controls.frameGeometry()   # includes the title bar and borders
+    controls.move(area.right() - frame.width() - margin + 1,
+                  area.top() + margin)
     thread.start()
 
     exit_code = app.exec()
